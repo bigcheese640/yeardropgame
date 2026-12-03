@@ -1,0 +1,21 @@
+:root{--bg:#0f1b33;--card:#182646;--text:#f6ecd4;--gold:#e0b04a;--muted:#b9b09a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+header{text-align:center}
+h1{color:var(--gold);margin:8px 0 0;font-size:2rem}
+#daynum,#progress,footer,#stats{color:var(--muted);font-size:1rem}
+.event{background:var(--card);border-radius:12px;padding:20px;font-size:1.25rem;margin:12px 0}
+#guessbox,#reveal,#end{background:var(--card);border-radius:12px;padding:16px;margin-top:12px}
+#guessbox{display:flex;flex-direction:column;gap:12px}
+#num{font-size:2rem;text-align:center;padding:8px;border-radius:8px;border:2px solid var(--gold);background:var(--bg);color:var(--text);width:100%}
+#slider{width:100%;height:44px;accent-color:var(--gold)}
+.btn{background:var(--gold);color:#1a1405;border:0;border-radius:10px;font:bold 1.1rem inherit;font-family:inherit;min-height:52px;padding:0 20px;width:100%;cursor:pointer}
+.btn:focus-visible,#num:focus-visible{outline:3px solid #fff}
+#reveal .btn{margin-top:8px}
+#result{font-size:1.3rem;font-weight:bold;color:var(--gold);margin:0}
+.squares{font-size:2rem;letter-spacing:4px;margin:8px 0}
+#end{text-align:center}
+footer{text-align:center;margin-top:24px}
+footer a{color:var(--gold)}
+[hidden]{display:none!important}

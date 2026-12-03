@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year Drop - the daily history guessing game</title>
+<meta name="description" content="Guess the year of 5 historical events. A new puzzle every day.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>Year Drop</h1><p id="daynum"></p></header>
+
+  <section id="play" hidden>
+    <p id="progress"></p>
+    <p id="event" class="event"></p>
+    <div id="guessbox">
+      <label for="num">Your guess (1400 - 2025)</label>
+      <input id="num" type="number" min="1400" max="2025" value="1800" inputmode="numeric">
+      <input id="slider" type="range" min="1400" max="2025" value="1800" aria-label="Year slider">
+      <button id="guessbtn" class="btn">Lock in guess</button>
+    </div>
+    <div id="reveal" hidden>
+      <p id="result"></p>
+      <p id="fact"></p>
+      <button id="nextbtn" class="btn">Next</button>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <h2 id="total"></h2>
+    <p id="squares" class="squares"></p>
+    <button id="sharebtn" class="btn">Share</button>
+    <p id="shared" aria-live="polite"></p>
+    <p id="stats"></p>
+    <p>Next puzzle in <strong id="countdown">--:--:--</strong></p>
+    <!-- AD SLOT -->
+    <div id="ad-slot"></div>
+  </section>
+
+  <footer>A new puzzle every day · Made by HearthPine · <a href="https://www.youtube.com/@SmallMistakesBigHistory" target="_blank" rel="noopener">More history on YouTube</a></footer>
+</main>
+<script src="puzzles.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
