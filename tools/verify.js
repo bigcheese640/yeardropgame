@@ -51,6 +51,11 @@ async function raw(title, hops) {
     else {
       const hits = a.text.split(/(?<=[.!?])\s+/).filter((s) => s.includes(y));
       lines = hits.length ? hits.slice(0, 3).map((s) => "   " + s.replace(/\s+/g, " ").slice(0, 220)) : ["!! year " + y + " not in article"];
+      // Every number in fact/story must appear in the article too (commas ignored), or it was written from memory.
+      const plain = (s) => s.replace(/(\d),(\d{3})/g, "$1$2");
+      const body = plain(a.text);
+      const missing = [...new Set(plain(e.fact + " " + e.story).match(/\d+(\.\d+)?/g) || [])].filter((n) => !new RegExp("(^|[^\\d.])" + n.replace(".", "\\.") + "(\\D|$)").test(body));
+      if (missing.length) lines.unshift("!! number(s) not in article: " + missing.join(", "));
     }
     if (lines[0].startsWith("!!")) bad++;
     console.log("#" + i + " [" + y + "] " + e.event + "\n" + lines.join("\n"));
