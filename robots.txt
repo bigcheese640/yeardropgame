@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yeardropgame.com/sitemap.xml

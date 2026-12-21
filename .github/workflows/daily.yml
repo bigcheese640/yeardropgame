@@ -1,0 +1,29 @@
+# Every day just after midnight UTC: publish yesterday's archive page, refresh the home page and sitemap.
+name: daily build
+on:
+  schedule:
+    - cron: "7 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test.js
+      - run: node build.js
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="yeardrop-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Daily build $(date -u +%F)"
+          git push
+          # Pushes made with the workflow token don't always trigger a Pages rebuild, so ask for one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

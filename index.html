@@ -4,27 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Year Drop - the daily history guessing game</title>
-<meta name="description" content="Guess the year of 5 historical events. A new puzzle every day.">
-<link rel="stylesheet" href="style.css">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2334557134536052"
-     crossorigin="anonymous"></script>
+<meta name="description" content="Guess the year of 5 historical events. A new free puzzle every day, with the story behind every answer.">
+<link rel="canonical" href="https://yeardropgame.com/">
+<meta property="og:title" content="Year Drop - the daily history guessing game">
+<meta property="og:description" content="5 events from history. Guess the year. New puzzle every day.">
+<meta property="og:image" content="https://yeardropgame.com/og.png">
+<meta property="og:url" content="https://yeardropgame.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2334557134536052" crossorigin="anonymous"></script>
+<script data-goatcounter="https://yeardrop.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <main>
-  <header><h1>Year Drop</h1><p id="daynum"></p></header>
+  <header>
+    <h1><a href="/">Year Drop</a></h1>
+    <nav><a href="/">Today</a> · <a href="/archive/">Past puzzles</a> · <a href="/about.html">About</a></nav>
+    <p id="daynum"></p>
+  </header>
 
   <section id="play" hidden>
     <p id="progress"></p>
     <p id="event" class="event"></p>
     <div id="guessbox">
-      <label for="num">Your guess (1400 - 2025)</label>
-      <input id="num" type="number" min="1400" max="2025" value="1800" inputmode="numeric">
-      <input id="slider" type="range" min="1400" max="2025" value="1800" aria-label="Year slider">
+      <label for="num">Your guess (1400 - 2026)</label>
+      <input id="num" type="number" min="1400" max="2026" value="1800" inputmode="numeric">
+      <input id="slider" type="range" min="1400" max="2026" value="1800" aria-label="Year slider">
       <button id="guessbtn" class="btn">Lock in guess</button>
     </div>
     <div id="reveal" hidden>
-      <p id="result"></p>
+      <p id="result" aria-live="polite"></p>
       <p id="fact"></p>
+      <p><a id="more" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
       <button id="nextbtn" class="btn">Next</button>
     </div>
   </section>
@@ -34,15 +46,37 @@
     <p id="squares" class="squares"></p>
     <button id="sharebtn" class="btn">Share</button>
     <p id="shared" aria-live="polite"></p>
-    <p id="stats"></p>
-    <p>Next puzzle in <strong id="countdown">--:--:--</strong></p>
+    <p><a id="answers" hidden>See the answers and the stories behind them</a></p>
+    <div id="today-only">
+      <p id="stats"></p>
+      <p>Next puzzle in <strong id="countdown">--:--:--</strong></p>
+    </div>
+    <p><a href="/archive/">Play a past puzzle</a></p>
     <!-- AD SLOT -->
     <div id="ad-slot"></div>
   </section>
 
-  <footer>A new puzzle every day · Made by HearthPine · <a href="https://www.youtube.com/@SmallMistakesBigHistory" target="_blank" rel="noopener">More history on YouTube</a></footer>
+  <article class="content">
+    <h2>How to play</h2>
+    <p>Every day there are five events from history, from the 1400s to today. Read each one, then guess the year it happened with the slider or by typing a year. The clues are in the wording: the technology, the people and the places all point to an era.</p>
+    <p>An exact guess scores 100 points. You lose 2 points for every year you're out, so a guess 10 years off scores 80 and anything 50 or more years off scores 0. The best possible day is 500.</p>
+    <p>After each guess you see the real year and a short fact, with a link to read more. At the end you get a row of squares you can share without spoilers: 🟩 within 2 years, 🟨 within 10, 🟧 within 25 and ⬛ further out.</p>
+    <p>Everyone in the world gets the same five events, and a new puzzle starts at midnight UTC (midnight in the UK in winter, 1am in summer). Play every day to build a streak.</p>
+<!-- YESTERDAY -->
+    <h2>Yesterday's answers (#14)</h2>
+    <p><strong>2007:</strong> Apple unveils the first iPhone. It combined a phone, music player and internet device.</p>
+    <p><strong>1492:</strong> Columbus's expedition first reaches the Caribbean islands. He landed in the Bahamas, opening lasting contact between Europe and the Americas.</p>
+    <p><strong>1861:</strong> The American Civil War begins with the attack on Fort Sumter. The war lasted four years.</p>
+    <p><strong>1498:</strong> Vasco da Gama's fleet reaches India by sea from Europe. He landed at Calicut after sailing around Africa.</p>
+    <p><strong>1883:</strong> The volcano Krakatoa erupts, in one of the loudest sounds in recorded history. The blasts were heard thousands of kilometres away.</p>
+    <p><a href="/archive/14.html">Read the full stories from #14</a> · <a href="/archive/">All past puzzles</a></p>
+<!-- /YESTERDAY -->
+  </article>
+
+  <footer>A new puzzle every day · Made by HearthPine · <a href="https://www.youtube.com/@SmallMistakesBigHistory" target="_blank" rel="noopener">More history on YouTube</a><br><a href="/archive/">Past puzzles</a> · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a></footer>
 </main>
-<script src="puzzles.js"></script>
-<script src="game.js"></script>
+<script src="/events.js"></script>
+<script src="/puzzles.js"></script>
+<script src="/game.js"></script>
 </body>
 </html>
