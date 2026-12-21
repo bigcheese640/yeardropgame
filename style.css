@@ -211,6 +211,7 @@ footer::before{
   #total .score{font-size:3.4rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* home page: How to play and yesterday's answers sit centred under the game */
-.home{text-align:center}
-.home h2::after{margin-left:auto;margin-right:auto;background-position:center}
+/* everything centred (Alex, 21 Dec) */
+main{text-align:center}
+.content h2::after{margin-left:auto;margin-right:auto;background-position:center}
+#reveal{text-align:left} /* answer panel stays left-aligned (Alex's call) */
