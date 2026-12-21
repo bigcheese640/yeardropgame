@@ -11,7 +11,9 @@
   const key = dateOfDay(dn);
   const events = dayEvents(dn);
   const MAX = 2026;
-  const sq = (off) => (off <= 2 ? "🟩" : off <= 10 ? "🟨" : off <= 25 ? "🟧" : "⬛");
+  const tier = (off) => (off <= 2 ? 0 : off <= 10 ? 1 : off <= 25 ? 2 : 3);
+  const sq = (off) => ["🟩", "🟨", "🟧", "⬛"][tier(off)];
+  const pos = (y) => ((y - 1400) / (MAX - 1400)) * 100 + "%";
   const label = "Year Drop #" + dn + (archive ? " (archive)" : "");
 
   const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } };
@@ -21,31 +23,37 @@
 
   let i = 0, results = [];
   $("daynum").textContent = label;
+  if (archive) document.querySelector("nav [aria-current]").removeAttribute("aria-current");
 
   function show() {
-    $("progress").textContent = "Event " + (i + 1) + " of 5";
+    $("progress").innerHTML = [0, 1, 2, 3, 4].map((k) => '<span class="pip' + (k < i ? " done" : k === i ? " now" : "") + '"></span>').join("") + '<span class="of">Event ' + (i + 1) + " of 5</span>";
     $("event").textContent = events[i].event;
+    $("event").classList.remove("in"); void $("event").offsetWidth; $("event").classList.add("in"); // replay the card animation
     $("reveal").hidden = true;
-    $("guessbtn").hidden = false;
-    $("num").disabled = $("slider").disabled = false;
+    $("guessbox").hidden = false;
     $("num").value = $("slider").value = 1800;
   }
 
   function clamp(v) { return Math.min(MAX, Math.max(1400, Math.round(Number(v)) || 1800)); }
   $("slider").oninput = () => ($("num").value = $("slider").value);
   $("num").oninput = () => { const v = Number($("num").value); if (v >= 1400 && v <= MAX) $("slider").value = v; };
-  $("num").onkeydown = (e) => { if (e.key === "Enter") $("guessbtn").click(); };
+  // preventDefault stops the same Enter press also clicking Next once focus moves there
+  $("num").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); $("guessbtn").click(); } };
 
   $("guessbtn").onclick = () => {
     const g = clamp($("num").value), ev = events[i];
     const pts = score(g, ev.year);
     results.push({ guess: g, year: ev.year, pts });
-    $("result").textContent = "Answer: " + ev.year + " (you said " + g + ") · " + pts + " pts";
+    $("reveal").className = "t" + tier(Math.abs(g - ev.year));
+    $("result").innerHTML = '<span class="yr">' + ev.year + '</span><span class="said">You said ' + g + '</span><span class="pts">+' + pts + " pts</span>";
+    $("mg").style.left = pos(g);
+    $("ma").style.left = pos(ev.year);
+    $("mgap").style.left = pos(Math.min(g, ev.year));
+    $("mgap").style.width = pos(Math.abs(g - ev.year) + 1400);
     $("fact").textContent = ev.fact;
     $("more").href = ev.src || "#";
     $("more").hidden = !ev.src;
-    $("guessbtn").hidden = true;
-    $("num").disabled = $("slider").disabled = true;
+    $("guessbox").hidden = true; // the answer panel takes its place, right under the question
     $("reveal").hidden = false;
     $("nextbtn").textContent = i === 4 ? "See results" : "Next";
     $("nextbtn").focus();
@@ -72,7 +80,7 @@
     const rs = s.results, total = s.total;
     $("play").hidden = true;
     $("end").hidden = false;
-    $("total").textContent = label + ": " + total + "/500";
+    $("total").innerHTML = '<span class="score">' + total + '</span><span class="of">/500</span>';
     $("squares").textContent = rs.map((r) => sq(Math.abs(r.guess - r.year))).join("");
     $("answers").href = "/archive/" + dn + ".html";
     $("answers").hidden = !archive;

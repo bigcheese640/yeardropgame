@@ -32,7 +32,7 @@ function page(path, title, desc, body) {
 <main>
   <header>
     <p class="logo"><a href="/">Year Drop</a></p>
-    <nav><a href="/">Today</a> · <a href="/archive/">Past puzzles</a> · <a href="/about.html">About</a></nav>
+    <nav><a href="/">Today</a> · <a href="/archive/"${path.startsWith("/archive/") ? ' aria-current="page"' : ""}>Past puzzles</a> · <a href="/about.html"${path === "/about.html" ? ' aria-current="page"' : ""}>About</a></nav>
   </header>
   <article class="content">
 ${body}
