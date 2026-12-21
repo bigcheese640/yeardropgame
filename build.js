@@ -31,8 +31,9 @@ function page(path, title, desc, body) {
 <body>
 <main>
   <header>
-    <p class="logo"><a href="/">Year Drop</a></p>
+    <p class="logo"><span class="logo-laurels" aria-hidden="true"></span><a href="/">Year Drop</a></p>
     <nav><a href="/">Today</a> · <a href="/archive/"${path.startsWith("/archive/") ? ' aria-current="page"' : ""}>Past puzzles</a> · <a href="/about.html"${path === "/about.html" ? ' aria-current="page"' : ""}>About</a></nav>
+    <span class="header-ornament" aria-hidden="true"></span>
   </header>
   <article class="content">
 ${body}
